@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuliana Marcela & Joseph Nicolás · 3 meses</title>
+<meta name="claude:search" content="Página romántica de aniversario por tres meses de noviazgo. Muestra una portada con foto, la historia del día de la propuesta, una galería de fotos que se abren en grande, un video y una carta de amor. Estilo de rosas rojas con corazones flotantes, como un álbum de recuerdos o regalo de aniversario.">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose:#b3123a; --rose-soft:#e8506f; --blush:#fbe9ec; --cream:#fffaf6;
+    --ink:#3a1d24; --muted:#7d5a62; --gold:#d9a441;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;line-height:1.6}
+
+  /* corazones flotantes */
+  .hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .hearts span{position:absolute;bottom:-40px;color:var(--rose-soft);opacity:.35;animation:float linear infinite}
+  @keyframes float{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+
+  /* portada */
+  .hero{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;color:#fff;
+    background:linear-gradient(180deg,rgba(40,8,18,.35),rgba(40,8,18,.65)),url('fotos/foto9.jpg') center 40%/cover no-repeat;z-index:1;padding:2rem}
+  .hero small{letter-spacing:.35em;text-transform:uppercase;font-size:.8rem;opacity:.9}
+  .hero h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(3rem,10vw,7rem);line-height:1.05;margin:.6rem 0;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+  .hero h1 .amp{display:block;font-size:.55em;color:#ffd1da}
+  .hero p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.2rem,3vw,1.7rem)}
+  .badge{display:inline-block;margin-top:1.6rem;padding:.6rem 1.6rem;border:1px solid rgba(255,255,255,.7);border-radius:999px;backdrop-filter:blur(4px);background:rgba(255,255,255,.12);font-weight:600;letter-spacing:.1em}
+  .scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);font-size:1.6rem;animation:bob 1.8s ease-in-out infinite;color:#fff;text-decoration:none}
+  @keyframes bob{50%{transform:translate(-50%,8px)}}
+
+  section{position:relative;z-index:1;padding:6rem 1.5rem;max-width:1150px;margin:0 auto}
+  .title{text-align:center;margin-bottom:3rem}
+  .title h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.6rem,6vw,4rem);color:var(--rose)}
+  .title p{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--muted);font-style:italic}
+  .divider{color:var(--rose-soft);letter-spacing:.6em;margin-top:.4rem}
+
+  /* contador de meses */
+  .months{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap}
+  .month{background:#fff;border-radius:20px;padding:1.6rem 2rem;text-align:center;box-shadow:0 10px 30px rgba(179,18,58,.1);min-width:170px}
+  .month b{display:block;font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--rose);line-height:1}
+  .month span{color:var(--muted);font-size:.95rem}
+
+  /* el día del sí */
+  .yes{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+  .yes .pics{position:relative;height:700px}
+  .polaroid{position:absolute;background:#fff;padding:12px 12px 48px;box-shadow:0 18px 40px rgba(58,29,36,.22);border-radius:4px;cursor:zoom-in;transition:transform .4s}
+  .polaroid img{display:block;width:100%;height:100%;object-fit:cover}
+  .polaroid figcaption{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-family:'Great Vibes',cursive;font-size:1.5rem;color:var(--ink)}
+  .p1{width:58%;height:440px;left:0;top:0;transform:rotate(-5deg)}
+  .p2{width:50%;height:400px;right:0;bottom:0;transform:rotate(4deg)}
+  .polaroid:hover{transform:rotate(0) scale(1.03);z-index:5}
+  .yes .text h3{font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--rose);font-weight:600;line-height:1.15;margin-bottom:1rem}
+  .yes .text p{font-size:1.08rem;color:var(--muted);margin-bottom:1rem}
+  .quote{font-family:'Great Vibes',cursive;font-size:2.2rem;color:var(--rose-soft)}
+
+  /* galería */
+  .gallery{columns:3 280px;column-gap:1.2rem}
+  .gallery figure{break-inside:avoid;margin-bottom:1.2rem;border-radius:18px;overflow:hidden;position:relative;cursor:zoom-in;box-shadow:0 10px 28px rgba(58,29,36,.15);background:#000}
+  .gallery img{width:100%;display:block;transition:transform .6s,opacity .4s}
+  .gallery figure:hover img{transform:scale(1.06);opacity:.85}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1rem .9rem;color:#fff;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;background:linear-gradient(transparent,rgba(0,0,0,.65));opacity:0;transform:translateY(10px);transition:.4s}
+  .gallery figure:hover figcaption{opacity:1;transform:none}
+  .crop{aspect-ratio:739/986;object-fit:cover;object-position:center 50%}
+
+  /* video */
+  .video-wrap{max-width:420px;margin:0 auto;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(179,18,58,.25);border:8px solid #fff}
+  .video-wrap video{width:100%;display:block}
+
+  /* carta */
+  .letter{max-width:720px;margin:0 auto;background:#fff;border-radius:6px;padding:3.5rem 3rem;box-shadow:0 20px 50px rgba(58,29,36,.12);position:relative;
+    background-image:repeating-linear-gradient(transparent 0 37px,#f3dfe3 37px 38px)}
+  .letter::before{content:'❤';position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:var(--rose);color:#fff;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;box-shadow:0 6px 16px rgba(179,18,58,.4)}
+  .letter p{font-family:'Cormorant Garamond',serif;font-size:1.35rem;line-height:38px;margin-bottom:38px}
+  .letter .hi,.letter .sign{font-family:'Great Vibes',cursive;font-size:2.2rem;color:var(--rose)}
+  .letter .sign{text-align:right;margin:0}
+
+  footer{position:relative;z-index:1;text-align:center;padding:4rem 1rem 5rem;background:var(--blush)}
+  footer h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:3rem;color:var(--rose)}
+  footer p{color:var(--muted)}
+  .love-btn{margin-top:1.5rem;border:0;background:var(--rose);color:#fff;font:600 1rem 'Nunito',sans-serif;padding:.9rem 2rem;border-radius:999px;cursor:pointer;box-shadow:0 10px 24px rgba(179,18,58,.35);transition:transform .2s}
+  .love-btn:hover{transform:scale(1.06)}
+  .burst{position:fixed;pointer-events:none;z-index:99;font-size:1.6rem;animation:burst 1.4s ease-out forwards}
+  @keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(20,5,10,.92);display:none;place-items:center;z-index:100;padding:2rem;cursor:zoom-out}
+  .lb.open{display:grid}
+  .lb img{max-width:100%;max-height:88vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .lb .close{position:absolute;top:1rem;right:1.5rem;color:#fff;font-size:2.4rem;background:none;border:0;cursor:pointer}
+
+  .reveal{opacity:0;transform:translateY(40px);transition:1s ease}
+  .reveal.show{opacity:1;transform:none}
+
+  @media (max-width:820px){
+    .yes{grid-template-columns:1fr}
+    .yes .pics{height:700px}
+    .p1{width:64%;height:360px}.p2{width:58%;height:320px}
+    .letter{padding:3rem 1.5rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<header class="hero">
+  <div>
+    <small>Nuestra historia</small>
+    <h1>Yuliana Marcela <span class="amp">&amp;</span> Joseph Nicolás</h1>
+    <p>Tres meses de amor, risas, aventuras y momentos que guardo en el corazón</p>
+    <div class="badge">❤ 3 meses juntos ❤</div>
+  </div>
+  <a href="#inicio" class="scroll" aria-label="Bajar">⌄</a>
+</header>
+
+<section id="inicio" class="reveal">
+  <div class="title">
+    <h2>Mes a mes</h2>
+    <p>Cada mes contigo ha sido mejor que el anterior</p>
+    <div class="divider">♥ ♥ ♥</div>
+  </div>
+  <div class="months">
+    <div class="month"><b>1</b><span>el comienzo de todo</span></div>
+    <div class="month"><b>2</b><span>aventuras en moto</span></div>
+    <div class="month"><b>3</b><span>y lo que nos falta</span></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="yes">
+    <div class="pics">
+      <figure class="polaroid p1" data-full="fotos/foto9.jpg"><img src="fotos/foto9.jpg" alt="Yuliana y Joseph bajo el arco de rosas"><figcaption>¡Dijiste que sí!</figcaption></figure>
+      <figure class="polaroid p2" data-full="fotos/foto5.jpg"><img src="fotos/foto5.jpg" alt="El lugar de la propuesta con rosas y velas"><figcaption>Nuestro lugar</figcaption></figure>
+    </div>
+    <div class="text">
+      <p class="quote">¿Quieres ser mi novia?</p>
+      <h3>El día que empezó nuestra historia</h3>
+      <p>Un arco de rosas rojas, pétalos en el pasto, velas, las montañas de fondo y un cielo azul que parecía hecho para nosotros.</p>
+      <p>Ese día te hice la pregunta más importante y tú dijiste que sí. Desde entonces, todo es más bonito.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="title">
+    <h2>Nuestros momentos</h2>
+    <p>Pequeños recuerdos de estos tres meses</p>
+    <div class="divider">♥ ♥ ♥</div>
+  </div>
+  <div class="gallery">
+    <figure data-full="fotos/foto4.jpg"><img src="fotos/foto4.jpg" alt="Selfie lanzando besos"><figcaption>Besitos para la cámara</figcaption></figure>
+    <figure data-full="fotos/foto6.jpg"><img src="fotos/foto6.jpg" alt="Abrazados en la moto"><figcaption>Mi lugar favorito: tu abrazo</figcaption></figure>
+    <figure data-full="fotos/foto8.jpg"><img src="fotos/foto8.jpg" alt="Paseando en moto bajo el cielo azul"><figcaption>Rodando juntos ✌</figcaption></figure>
+    <figure data-full="fotos/foto7.jpg"><img src="fotos/foto7.jpg" alt="Foto en el espejo abrazados"><figcaption>Nosotros en el espejo</figcaption></figure>
+    <figure data-full="fotos/foto3.jpg"><img class="crop" src="fotos/foto3.jpg" alt="Yuliana en Barichara de noche"><figcaption>Barichara, una noche de agosto</figcaption></figure>
+    <figure data-full="fotos/foto1.jpg"><img src="fotos/foto1.jpg" alt="Yuliana bajo el sol"><figcaption>Mi niña bajo el sol</figcaption></figure>
+    <figure data-full="fotos/foto2.jpg"><img src="fotos/foto2.jpg" alt="Yuliana haciendo caritas"><figcaption>Tus caritas que me encantan</figcaption></figure>
+  </div>
+</section>
+
+<section class="reveal" id="vsec">
+  <div class="title">
+    <h2>Un recuerdo en movimiento</h2>
+    <div class="divider">♥ ♥ ♥</div>
+  </div>
+  <div class="video-wrap">
+    <video controls playsinline preload="metadata"><source src="fotos/video.mp4" type="video/mp4" onerror="document.getElementById('vsec').remove()"></video>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="letter">
+    <p class="hi">Mi amor Yuliana,</p>
+    <p>Hoy cumplimos tres meses y quise guardar aquí algunos de los momentos más bonitos que hemos vivido. Gracias por cada risa, cada abrazo, cada paseo en moto y por hacer de los días normales algo especial.</p>
+    <p>Desde el día que dijiste que sí bajo ese arco de rosas, supe que quería seguir sumando recuerdos contigo. Esto apenas comienza.</p>
+    <p class="sign">Te amo, Joseph Nicolás</p>
+  </div>
+</section>
+
+<footer>
+  <h2>Yuliana &amp; Joseph</h2>
+  <p>3 meses · y por muchos más ❤</p>
+  <button class="love-btn" id="love">Presiona si me amas ❤</button>
+</footer>
+
+<div class="lb" id="lb"><button class="close" aria-label="Cerrar">×</button><img id="lbimg" alt=""></div>
+
+<script>
+  // corazones flotantes
+  const hearts=document.getElementById('hearts');
+  for(let i=0;i<18;i++){
+    const s=document.createElement('span');
+    s.textContent=['❤','♥','❥'][i%3];
+    s.style.left=Math.random()*100+'vw';
+    s.style.fontSize=(12+Math.random()*22)+'px';
+    s.style.animationDuration=(10+Math.random()*14)+'s';
+    s.style.animationDelay=(-Math.random()*20)+'s';
+    hearts.appendChild(s);
+  }
+  // aparecer al hacer scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // visor de fotos
+  const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
+  document.querySelectorAll('[data-full]').forEach(f=>f.addEventListener('click',()=>{lbimg.src=f.dataset.full;lb.classList.add('open')}));
+  lb.addEventListener('click',()=>lb.classList.remove('open'));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+  // botón de amor
+  document.getElementById('love').addEventListener('click',e=>{
+    for(let i=0;i<24;i++){
+      const h=document.createElement('div');h.className='burst';h.textContent='❤';
+      h.style.left=e.clientX+'px';h.style.top=e.clientY+'px';
+      h.style.color=['#b3123a','#e8506f','#ff8fa3'][i%3];
+      const a=Math.random()*Math.PI*2,d=80+Math.random()*180;
+      h.style.setProperty('--x',Math.cos(a)*d+'px');h.style.setProperty('--y',Math.sin(a)*d-60+'px');
+      document.body.appendChild(h);setTimeout(()=>h.remove(),1400);
+    }
+    e.target.textContent='¡Yo también te amo! ❤';
+  });
+</script>
+</body>
+</html>
